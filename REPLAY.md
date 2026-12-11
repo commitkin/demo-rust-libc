@@ -1,0 +1,9 @@
+# libc on iOS
+
+This is a historical compile-time compatibility demo for [rust-lang/libc issue 5693](https://github.com/rust-lang/libc/issues/5693). Upstream libc is dual-licensed under MIT or Apache-2.0. The original README and both licenses are included.
+
+The base copies the Cargo package inputs and semver fixtures from [c798a35](https://github.com/rust-lang/libc/commit/c798a35af38c8c39cb0f2cf4c04b46a4af8ceaad). The candidate applies the complete [da60a42 backport diff](https://github.com/rust-lang/libc/commit/da60a42749e88b09d65cb87c0103c43f6296f13e), including every semver fixture change. The upstream workspace also contains ctest and libc-test tooling. To package the library standalone, the demo omits that tooling and its workspace membership and inlines the inherited lint tables. The package name, manifest version (0.2.189), features, Rust source and build script come from upstream on both sides.
+
+The backport was included in [PR 5462](https://github.com/rust-lang/libc/pull/5462). [PR 5158](https://github.com/rust-lang/libc/pull/5158) introduced the gate on the 1.0 alpha line in [b29b873](https://github.com/rust-lang/libc/commit/b29b87389bf243d2ce73dc328b8383bef67a5982), after [5c2708c](https://github.com/rust-lang/libc/commit/5c2708cdfe9fc0b3e08513a506c682d8b06a7b5d). On main the corresponding rebased commit is [00f55f6](https://github.com/rust-lang/libc/commit/00f55f680e60f2da07eeb85a2e068ee8654faa03), after [e931965](https://github.com/rust-lang/libc/commit/e931965c6e922bfeb35216f1b0d3691aab9edb86). The 0.2 backport's commit message identifies that cherry-pick. Its new macOS-only cfg on sockaddr_ctl shipped in [0.2.190](https://github.com/rust-lang/libc/releases/tag/0.2.190) and remained in [0.2.191](https://github.com/rust-lang/libc/releases/tag/0.2.191), the release reported on November 3.
+
+[Downstream harness and published-release controls](https://github.com/commitkin/demo-nix-ios)
